@@ -1,6 +1,7 @@
 package escellulare;
 
 
+
 public class Cellulare {
 
     private double creditoDisponibile;
@@ -13,7 +14,7 @@ public class Cellulare {
             System.out.println("Ricarica effettuata!");
             System.out.println("SMS: Hai ricaricato " + importo + " euro.");
         } else {
-            System.out.println("Importo non valido. Scegli 5, 10 o 25 euro.");
+            System.out.println("Importo non valido.");
         }
     }
 
@@ -26,14 +27,14 @@ public class Cellulare {
         }
     }
 
+    public boolean controlloChiamata() {
+        return creditoDisponibile > 0 && tariffa > 0;
+    }
+
     public void chiama(String numero, int minuti) {
-
-        if (creditoDisponibile <= 0 || tariffa <= 0) {
-            System.out.println("Impossibile chiamare: credito o tariffa non disponibili.");
-        } else if (minuti <= 0) {
-            System.out.println("Durata della chiamata non valida.");
+        if (minuti <= 0) {
+            System.out.println("Durata non valida.");
         } else {
-
             chiamateEffettuate++;
 
             double costo = (tariffa * minuti) / 100;
@@ -64,3 +65,4 @@ public class Cellulare {
         System.out.println("Contatore chiamate azzerato.");
     }
 }
+

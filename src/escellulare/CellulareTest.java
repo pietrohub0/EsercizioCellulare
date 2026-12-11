@@ -3,68 +3,81 @@ package escellulare;
 import java.util.Scanner;
 
 public class CellulareTest {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        Cellulare mioCellulare = new Cellulare();
-        int scelta;
 
-        do {
-            // Stampa del menu come richiesto dall'immagine
-            System.out.println("\n-----------------------");
-            System.out.println("1 Ricarica");
-            System.out.println("2 Imposta tariffa");
-            System.out.println("3 Chiama");
-            System.out.println("4 Credito");
-            System.out.println("5 Contatore chiamate");
-            System.out.println("6 Azzera chiamate");
-            System.out.println("7 Spegni");
-            System.out.println("-----------------------");
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        Cellulare telefono = new Cellulare();
+
+        int scelta = 0;
+
+        while (scelta != 7) {
+
+            System.out.println("\n--- MENU CELLULARE ---");
+            System.out.println("1. Ricarica");
+            System.out.println("2. Imposta tariffa");
+            System.out.println("3. Chiama");
+            System.out.println("4. Credito");
+            System.out.println("5. Contatore chiamate");
+            System.out.println("6. Azzera chiamate");
+            System.out.println("7. Spegni");
             System.out.print("Scegli un'opzione: ");
-            
-            scelta = scanner.nextInt();
+
+            scelta = input.nextInt();
 
             switch (scelta) {
+
                 case 1:
-                    System.out.print("Inserisci l'importo da ricaricare (5, 10 o 25€): ");
-                    int importo = scanner.nextInt();
-                    mioCellulare.ricarica(importo);
+                    System.out.print("Inserisci importo (5, 10 o 25): ");
+                    int importo = input.nextInt();
+                    telefono.ricarica(importo);
                     break;
 
                 case 2:
-                    System.out.print("Inserisci la nuova tariffa in centesimi al minuto: ");
-                    double centesimi = scanner.nextDouble();
-                    mioCellulare.impostaTariffa(centesimi);
+                    System.out.print("Inserisci tariffa in centesimi al minuto: ");
+                    double tariffa = input.nextDouble();
+                    telefono.impostaTariffa(tariffa);
                     break;
 
                 case 3:
-                    System.out.print("Digita il numero da comporre: ");
-                    String numero = scanner.next();
-                    System.out.print("Inserisci i minuti di durata desiderati: ");
-                    int minuti = scanner.nextInt();
-                    mioCellulare.chiama(numero, minuti);
+                    if (telefono.controlloChiamata()) {
+
+                        System.out.print("Inserisci numero da chiamare: ");
+                        String numero = input.next();
+
+                        System.out.print("Inserisci durata in minuti: ");
+                        int minuti = input.nextInt();
+
+                        telefono.chiama(numero, minuti);
+
+                    } else {
+                        System.out.println("Impossibile chiamare: credito o tariffa non disponibili.");
+                    }
                     break;
 
                 case 4:
-                    mioCellulare.visualizzaCredito();
+                    telefono.visualizzaCredito();
                     break;
 
                 case 5:
-                    mioCellulare.visualizzaChiamate();
+                    telefono.visualizzaChiamate();
                     break;
 
                 case 6:
-                    mioCellulare.azzeraChiamate();
+                    telefono.azzeraChiamate();
                     break;
 
                 case 7:
-                    System.out.println("Spegnimento del cellulare in corso... Arrivederci!");
+                    System.out.println("Cellulare spento.");
                     break;
 
                 default:
-                    System.out.println("Opzione non valida. Riprova.");
+                    System.out.println("Scelta non valida.");
             }
-        } while (scelta != 7);
+        }
 
-        scanner.close();
+        input.close();
+        System.exit(0);
     }
 }
